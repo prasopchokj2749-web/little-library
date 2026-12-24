@@ -383,3 +383,19 @@ th {
 @media (max-width: 900px) {
   .panel-grid { grid-template-columns: 1fr; }
 }
+.admin-link {
+  text-decoration: none;
+  color: #2f5d50;
+  background: #fffdf7;
+  border: 1px solid #e6dac2;
+  padding: 9px 16px;
+  border-radius: 25px;
+  font-family: 'Prompt', sans-serif;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.admin-link:hover {
+  background: #2f5d50;
+  color: white;
+}
