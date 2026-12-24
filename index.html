@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Library | ระบบยืม-คืนหนังสือ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Itim&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">ยินดีต้อนรับสู่ Little Library ♡ อ่านสนุก ยืมง่าย คืนสะดวก</div>
+  <header class="topbar">
+    <button class="mobile-menu" id="mobileMenu" aria-label="เปิดเมนู">☰</button>
+    <nav class="nav-left" id="navLeft">
+      <a href="#home" class="active" data-view="home">หน้าแรก</a>
+      <a href="#books" data-view="books">หนังสือทั้งหมด</a>
+      <a href="#myloans" data-view="myloans">รายการที่ยืม</a>
+    </nav>
+    <a class="brand" href="#home">Little Library<span>♡</span></a>
+    <div class="nav-right">
+      <button class="icon-btn" id="searchFocus" title="ค้นหาหนังสือ">⌕</button>
+      <button class="cart-open" id="openCart">รายการยืม <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main id="homeView">
+    <section class="hero">
+      <div class="hero-deco deco-left">✿</div>
+      <div class="hero-copy">
+        <p class="eyebrow">A LITTLE PLACE FOR BIG IMAGINATION</p>
+        <h1>ค้นพบหนังสือเล่มโปรด<br><span>แล้วพากลับไปอ่านกัน ♡</span></h1>
+        <p>เลือกหนังสือที่สนใจ เพิ่มลงรายการยืม และยืนยันการยืมได้ง่าย ๆ</p>
+        <a href="#books" class="yellow-btn">เลือกหนังสือเลย <span>→</span></a>
+      </div>
+      <div class="hero-art">
+        <div class="book-stack"><span>READ</span><span>♡</span><span>BOOK</span></div>
+        <div class="hero-bear">🐻</div>
+        <div class="sparkle">✧</div>
+      </div>
+    </section>
+
+    <section class="catalog" id="books">
+      <div class="section-heading">
+        <div><p class="eyebrow">OUR COLLECTION</p><h2>เลือกหนังสือที่ชอบ</h2></div>
+        <div class="catalog-tools">
+          <input id="searchInput" type="search" placeholder="ค้นหาชื่อหนังสือ...">
+          <select id="categoryFilter" aria-label="เลือกหมวดหมู่">
+            <option value="all">ทุกหมวดหมู่</option>
+            <option value="นิยาย">นิยาย</option>
+            <option value="ความรู้">ความรู้</option>
+            <option value="พัฒนาตนเอง">พัฒนาตนเอง</option>
+            <option value="เด็กและเยาวชน">เด็กและเยาวชน</option>
+          </select>
+          <select id="sortFilter" aria-label="เรียงลำดับ">
+            <option value="default">เรียงตามแนะนำ</option>
+            <option value="name">ชื่อหนังสือ ก-ฮ</option>
+          </select>
+        </div>
+      </div>
+      <div class="results-line"><span id="resultCount">หนังสือทั้งหมด</span><span>เลือกได้สูงสุดตามจำนวนเล่มที่มี ♡</span></div>
+      <div class="book-grid" id="bookGrid"></div>
+    </section>
+  </main>
+
+  <main id="loansView" class="hidden">
+    <section class="loan-page">
+      <p class="eyebrow">YOUR READING JOURNEY</p>
+      <h1>รายการหนังสือที่ยืม ♡</h1>
+      <p class="subtext">ตรวจสอบรายการที่ยืม และกดคืนหนังสือเมื่ออ่านเสร็จแล้ว</p>
+      <div id="loanList" class="loan-list"></div>
+      <button class="outline-btn" id="backToBooks">← กลับไปเลือกหนังสือ</button>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="รายการยืมหนังสือ">
+    <div class="drawer-head">
+      <div><p class="eyebrow">YOUR SELECTION</p><h2>รายการยืม <span class="count-bubble" id="drawerCount">0</span></h2></div>
+      <button class="close-btn" id="closeCart" aria-label="ปิด">×</button>
+    </div>
+    <div class="shipping-note">♡ กรุณาตรวจสอบรายการก่อนยืนยันการยืม</div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="drawer-bottom">
+      <label for="borrowerName">ชื่อผู้ยืม</label>
+      <input id="borrowerName" type="text" placeholder="กรอกชื่อ-นามสกุล">
+      <label for="borrowerId">รหัสสมาชิก</label>
+      <input id="borrowerId" type="text" placeholder="กรอกรหัสสมาชิก">
+      <div class="due-note">กำหนดคืนภายใน 7 วันนับจากวันที่ยืม</div>
+      <button class="checkout-btn" id="confirmBorrow">ยืนยันการยืมหนังสือ</button>
+      <p class="fine-print">ระบบตัวอย่างสำหรับฝึกทำเว็บไซต์ ข้อมูลบันทึกไว้ในเบราว์เซอร์เครื่องนี้</p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+  <footer><span>Little Library ♡</span><span>ระบบยืม-คืนหนังสือ | HTML · CSS · JavaScript</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
