@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบแอดมิน - Little Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- หน้าล็อกอินแอดมิน -->
+  <div id="loginOverlay" class="login-overlay">
+    <form id="loginForm" class="login-card">
+      <div class="login-logo">Little Library ♡</div>
+      <h2>เข้าสู่ระบบผู้ดูแล</h2>
+      <p class="login-hint">รหัสผ่านตัวอย่างสำหรับทดสอบ: <code>admin1234</code></p>
+      <input type="password" id="adminPassword" placeholder="กรอกรหัสผ่านแอดมิน" required />
+      <p id="loginError" class="login-error"></p>
+      <button type="submit" class="btn-primary full">เข้าสู่ระบบ</button>
+      <a href="index.html" class="back-link">← กลับไปหน้าห้องสมุด</a>
+    </form>
+  </div>
+
+  <!-- แถบนำทางด้านบน -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="index.html" class="nav-pill">← กลับหน้าหลัก</a>
+    </div>
+    <div class="brand">Little Library <span>Admin</span></div>
+    <div class="topbar-right">
+      <button id="logoutBtn" class="btn-outline" type="button">ออกจากระบบ</button>
+    </div>
+  </header>
+
+  <!-- เนื้อหาหลัก -->
+  <main class="container">
+    <!-- สรุปภาพรวม -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">รายการหนังสือทั้งหมด</span>
+        <strong id="statTitles" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">เล่มพร้อมให้ยืม</span>
+        <strong id="statAvailable" class="stat-value green">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">กำลังถูกยืม</span>
+        <strong id="statBorrowed" class="stat-value amber">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">ประวัติยืม-คืนทั้งหมด</span>
+        <strong id="statLoans" class="stat-value">0</strong>
+      </div>
+    </section>
+
+    <!-- แท็บสลับหน้า -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="booksTab" type="button">จัดการหนังสือ</button>
+      <button class="tab-btn" data-tab="loansTab" type="button">รายการยืม-คืน</button>
+    </div>
+
+    <!-- แท็บ 1: จัดการหนังสือ -->
+    <section id="booksTab" class="tab-panel active">
+      <div class="panel-grid">
+        <!-- ฟอร์มเพิ่ม/แก้ไขหนังสือ -->
+        <div class="card">
+          <h3 id="formTitle">เพิ่มหนังสือใหม่</h3>
+          <form id="bookForm" class="book-form">
+            <input type="hidden" id="bookId" />
+
+            <label>ชื่อหนังสือ</label>
+            <input type="text" id="bookTitle" placeholder="เช่น เจ้าหมีนักผจญภัย" required />
+
+            <label>ผู้แต่ง</label>
+            <input type="text" id="bookAuthor" placeholder="เช่น นภัสสร ใจดี" required />
+
+            <div class="form-row">
+              <div>
+                <label>หมวดหมู่</label>
+                <select id="bookCategory" required>
+                  <option value="เด็กและเยาวชน">เด็กและเยาวชน</option>
+                  <option value="นิทาน">นิทาน</option>
+                  <option value="ความรู้">ความรู้</option>
+                  <option value="พัฒนาตนเอง">พัฒนาตนเอง</option>
+                  <option value="นิยาย">นิยาย</option>
+                </select>
+              </div>
+              <div>
+                <label>จำนวนเล่ม</label>
+                <input type="number" id="bookStock" min="0" value="1" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label>อีโมจิหน้าปก</label>
+                <input type="text" id="bookEmoji" value="📘" maxlength="4" />
+              </div>
+              <div>
+                <label>โทนสีหน้าปก</label>
+                <select id="bookTheme">
+                  <option value="peach">ส้มพีช (Peach)</option>
+                  <option value="sage">เขียวเสจ (Sage)</option>
+                  <option value="blue">ฟ้าหม่น (Slate Blue)</option>
+                  <option value="gold">เหลืองทอง (Gold)</option>
+                  <option value="lavender">ม่วงลาเวนเดอร์ (Lavender)</option>
+                  <option value="amber">ส้มคาราเมล (Amber)</option>
+                  <option value="mint">เขียวมิ้นต์ (Mint)</option>
+                  <option value="rose">ชมพูโรส (Rose)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="saveBookBtn" class="btn-primary">บันทึกหนังสือ</button>
+              <button type="button" id="cancelEditBtn" class="btn-outline hidden">ยกเลิก</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ตารางรายชื่อหนังสือ -->
+        <div class="card">
+          <div class="card-header">
+            <h3>คลังหนังสือ</h3>
+            <input type="search" id="searchBookInput" class="search-input" placeholder="ค้นหาชื่อหนังสือหรือผู้แต่ง..." />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>หนังสือ</th>
+                  <th>หมวดหมู่</th>
+                  <th>คงเหลือ</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="booksTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- แท็บ 2: รายการยืม-คืน -->
+    <section id="loansTab" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h3>ประวัติการยืม-คืน</h3>
+          <button id="addDemoLoanBtn" class="btn-outline" type="button">+ เพิ่มรายการยืมทดสอบ</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ผู้ยืม</th>
+                <th>หนังสือ</th>
+                <th>จำนวน</th>
+                <th>วันที่ยืม</th>
+                <th>สถานะ</th>
+                <th>จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="loansTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="admin.js"></script>
+</body>
+</html>
